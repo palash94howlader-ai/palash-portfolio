@@ -45,5 +45,81 @@ button{cursor:pointer;}
 function changeColor(){var colors=["#f1f5f9","#fef3c7","#dcfce7","#dbeafe","#fce7f3"];var c=colors[Math.floor(Math.random()*colors.length)];document.body.style.background=c;}
 function makeLogo(){var name=document.getElementById("brandName").value;if(name==""){name="Palash";}var color=document.getElementById("brandColor").value;var style=document.getElementById("brandStyle").value;var r=document.getElementById("logoResult");r.innerText=name;r.style.color=color;if(style=="bold"){r.style.fontWeight="bold";r.style.fontStyle="normal";}else if(style=="italic"){r.style.fontStyle="italic";r.style.fontWeight="normal";}else{r.style.fontWeight="normal";r.style.fontStyle="normal";}}
 </script>
+<!-- Prompt Robot Start -->
+<section style="max-width:700px;margin:40px auto;padding:20px;font-family:sans-serif;background:#111827;color:white;border-radius:16px;">
+  <h2 style="text-align:center;">🤖 Prompt Robot</h2>
+  <p style="text-align:center;">বাংলায় লিখো কী ভিডিও চাও, রোবট ইংরেজি প্রম্পট বানিয়ে দেবে</p>
+
+  <label>কী ভিডিও বানাতে চাও?</label>
+  <textarea id="scene" rows="3" placeholder="যেমন: বানর কলা খাচ্ছে, ছাগল পাশে দাঁড়িয়ে আছে" style="width:100%;padding:12px;margin:8px 0 16px;border-radius:10px;border:none;"></textarea>
+
+  <label>ভিডিওর ধরন</label>
+  <select id="style" style="width:100%;padding:12px;margin:8px 0 16px;border-radius:10px;">
+    <option value="realistic cinematic">Realistic Cinematic (আসল মানুষের মতো)</option>
+    <option value="funny cartoon">Funny Cartoon (মজার কার্টুন)</option>
+    <option value="3D animation">3D Animation</option>
+    <option value="sad emotional cinematic">Sad Emotional (দুঃখের)</option>
+    <option value="action cinematic">Action</option>
+  </select>
+
+  <label>ভিডিওর সাইজ</label>
+  <select id="ratio" style="width:100%;padding:12px;margin:8px 0 16px;border-radius:10px;">
+    <option value="9:16 vertical">9:16 Vertical (Reels / Shorts)</option>
+    <option value="16:9 horizontal">16:9 Horizontal (YouTube)</option>
+    <option value="1:1 square">1:1 Square</option>
+  </select>
+
+  <label>কত সেকেন্ড?</label>
+  <select id="time" style="width:100%;padding:12px;margin:8px 0 16px;border-radius:10px;">
+    <option value="8">8 সেকেন্ড</option>
+    <option value="10" selected>10 সেকেন্ড</option>
+    <option value="15">15 সেকেন্ড</option>
+  </select>
+
+  <label>কথা / গান থাকবে? (না থাকলে ফাঁকা রাখো)</label>
+  <input id="voice" placeholder="যেমন: বাংলা গান গাইবে" style="width:100%;padding:12px;margin:8px 0 16px;border-radius:10px;border:none;box-sizing:border-box;">
+
+  <button onclick="makePrompt()" style="width:100%;padding:14px;background:#2563eb;color:white;border:none;border-radius:10px;font-size:18px;cursor:pointer;">🤖 প্রম্পট বানাও</button>
+
+  <h3>তোমার প্রম্পট:</h3>
+  <textarea id="result" rows="6" readonly style="width:100%;padding:12px;border-radius:10px;border:none;box-sizing:border-box;"></textarea>
+
+  <button onclick="copyPrompt()" style="width:100%;padding:14px;margin-top:10px;background:#16a34a;color:white;border:none;border-radius:10px;font-size:18px;cursor:pointer;">📋 কপি করো</button>
+  <p id="msg" style="text-align:center;"></p>
+</section>
+
+<script>
+function makePrompt() {
+  var scene = document.getElementById('scene').value.trim();
+  var style = document.getElementById('style').value;
+  var ratio = document.getElementById('ratio').value;
+  var time = document.getElementById('time').value;
+  var voice = document.getElementById('voice').value.trim();
+
+  if (scene === '') {
+    alert('আগে লিখো কী ভিডিও বানাতে চাও');
+    return;
+  }
+
+  var prompt = style + ' video, ' + ratio + ', ' + time + ' seconds. '
+    + 'Scene: ' + scene + '. '
+    + 'Ultra realistic details, smooth camera movement, natural lighting, clear face, high quality.';
+
+  if (voice !== '') {
+    prompt += ' Voice: ' + voice + ', perfect lip-sync, clear Bengali voice.';
+  }
+
+  document.getElementById('result').value = prompt;
+  document.getElementById('msg').innerText = 'হয়ে গেছে! এখন কপি করো।';
+}
+
+function copyPrompt() {
+  var box = document.getElementById('result');
+  box.select();
+  document.execCommand('copy');
+  document.getElementById('msg').innerText = '✅ কপি হয়ে গেছে!';
+}
+</script>
+<!-- Prompt Robot End -->
 </body>
 </html>
